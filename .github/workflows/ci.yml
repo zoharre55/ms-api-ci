@@ -25,3 +25,16 @@ jobs:
 
       - name: Build Docker image
         run: docker build -f dockerfile -t sms-api:ci .
+
+  deploy:
+    needs: check-and-build
+    runs-on: self-hosted
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Restart local Docker container
+        run: |
+          docker rm -f sms-api || true
+          docker build -f dockerfile -t sms-api .
+          docker run -d --name sms-api -p 8080:8000 sms-api
