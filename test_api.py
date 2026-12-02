@@ -19,7 +19,15 @@ def test_valid_prediction():
 
 
 def test_invalid_input():
-    invalid_payloads = [{}, {"message": ""}, {"message": "   "}, {"message": None}, {"message": 123}]
+    invalid_payloads = [
+        {},
+        {"message": ""},
+        {"message": "   "},
+        {"message": None},
+        {"message": "     "},
+        {"message": 123},
+        {"message": "x" * 501},
+    ]
     for payload in invalid_payloads:
         response = client.post("/predict", json=payload)
         assert response.status_code == 422, payload
